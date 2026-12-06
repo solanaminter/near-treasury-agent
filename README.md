@@ -57,7 +57,7 @@ human-defined constraints).
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 11 policy + flow tests (node:test, no network)
+npm test           # tests with node:test, no network
 npm run build
 ```
 
