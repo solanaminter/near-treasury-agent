@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { loadState, stateSummary } from "../../../lib/store";
 import { verifyTransaction } from "../../../lib/near";
+import { cacheTransactionVerification } from "../../../lib/transaction-verification-cache";
 
-// GET /api/state — dashboard state plus live on-chain verification of every
+const verify = cacheTransactionVerification(verifyTransaction);
+
+// GET /api/state — dashboard state plus on-chain verification of every
 // recorded transaction hash (via the NEARBlocks indexer GET API).
 export async function GET() {
   const state = await loadState();
@@ -18,7 +21,7 @@ export async function GET() {
       try {
         verifications[hash] = {
           ...meta,
-          ...(await verifyTransaction(hash)),
+          ...(await verify(hash)),
         };
       } catch {
         verifications[hash] = { ...meta, found: false };
